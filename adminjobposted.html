@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet">
+<link rel="stylesheet" href="./index.css">
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+<body>
+    <main>
+        <div class="page-content">
+            <div class="analytics">
+                <!-- RECORDS -->
+                <div class="records table-responsive">
+                    <div class="record-header">
+                        <!-- Added Dropdown for CBT and GDT -->
+                        <div class="data-type-dropdown">
+                            <label for="dataType">SELECT CATEGORY:</label>
+                            <select id="dataType">
+                                <option value="" selected disabled>Select category</option>
+                                <option value="Social Media Coordinator">Social Media Coordinator</option>
+                                <option value="Fitness Trainer">Fitness Trainer</option>
+                                <option value="Accountant">Accountant</option>
+                                <option value="DJ">DJ</option>
+                                <option value="MC">MC</option>
+                                <option value="supervisor">supervisor</option>
+                                <option value="IT support">IT support</option>
+                                <option value="Chef">Chef</option>
+                                <option value="Cook">Cook</option>
+                                <option value="Waiter/Service">Waiter/Service </option>
+                                <option value="House Keeper and laundry">House Keeper and laundry </option>
+                                <option value="Car washer">Car washer </option>
+                                <option value="Security">Security </option>
+                                <option value="Counter man/lady">Counter man/lady</option>
+                                <option value="Other">Other (Specify below)</option>
+                            </select>
+                        </div>
+
+                        <div class="browse">
+                            <input type="search" placeholder="Search by contact" class="record-search">
+                            <!-- <select name="" id="">
+                                <option value="">Status:</option>
+                                <option value="">phone no:</option>
+                                <option value="">Username:</option>
+                            </select> -->
+                            <select id="statusFilter" style="width: 200px; padding: 8px;">
+                                <option value="">Filter by Status</option>
+                                <option value="Open">Open</option>
+                                <option value="Closed">Closed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <table width="100%">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Category</th>
+                                    <th>Job Type</th>
+                                    <th>Address</th>
+                                    <th>Deadline</th>
+                                    <th>Email</th>
+                                    <th>Salary</th>
+                                    <th>Phone</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <!-- ORGANIZATION CAPACITY DATA DISPLAY DYNAMICALLY -->
+                            </tbody>
+                        </table>
+                        <div id="noDataMessage" style="display: none; text-align: center; padding: 10px; color: red;">
+                            No data available for the selected Category.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- END OF MAIN -->
+    <script src="adminjobposted.js"></script>
+    <script src="./drag.js"></script>
+    <script>
+        // Store the fetched records globally
+        let allRecords = [];
+
+        // Function to fetch the data from the backend API (replace with actual API endpoint)
+        async function fetchData() {
+            try {
+                const response = await fetch('/api/records'); // Replace with your actual API endpoint
+                const data = await response.json();
+                allRecords = data; // Store the fetched data globally
+                populateTable(allRecords); // Initialize table with all data first
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        }
+
+
+        // Function to filter the table by department (CBT or GDT)
+        function filterTableByDepartment(department) {
+            const tableBody = document.getElementById('tableBody');
+            const rows = tableBody.getElementsByTagName('tr');
+            let noDataFound = true;
+
+            // Loop through each row and check if the department matches the selected value
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                const departmentCell = row.cells[4]; // Column 5 (Department)
+                if (departmentCell && departmentCell.textContent.trim() === department) {
+                    row.style.display = ''; // Show the row if the department matches
+                    noDataFound = false;
+                } else {
+                    row.style.display = 'none'; // Hide the row if the department doesn't match
+                }
+            }
+
+            // If no data matches the selected department, show "No Data" message
+            const noDataMessage = document.getElementById('noDataMessage');
+            if (noDataFound) {
+                noDataMessage.style.display = 'block';
+            } else {
+                noDataMessage.style.display = 'none';
+            }
+        }
+
+        // Event listener to handle dropdown change for department filter
+        document.getElementById('dataType').addEventListener('change', function () {
+            const selectedType = this.value;
+            filterTableByDepartment(selectedType); // Filter the table by selected department
+        });
+
+        // Function to initialize the page with the selected department filter on load
+        function initializePage() {
+            const selectedType = document.getElementById('dataType').value; // Get selected directorate
+            filterTableByDepartment(selectedType); // Filter the table on load
+        }
+
+        // Initialize the table on page load
+        window.onload = function () {
+            fetchData(); // Fetch data from the backend and populate the table
+            initializePage(); // Apply department filter based on selected value
+        };
+    </script>
+
+</body>
+
+</html>

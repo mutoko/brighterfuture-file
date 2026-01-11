@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>U4ME - Post Job</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.png" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .job-posting-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: 30px;
+            margin-bottom: 50px;
+        }
+
+        .form-header {
+            color: #00B074;
+            border-bottom: 2px solid #00B074;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            background-color: #00B074;
+            border-color: #00B074;
+        }
+
+        .btn-primary:hover {
+            background-color: #008a5c;
+            border-color: #008a5c;
+        }
+
+        .form-label {
+            font-weight: 500;
+        }
+
+        .required-field::after {
+            content: " *";
+            color: red;
+        }
+
+        .rich-text-editor {
+            min-height: 150px;
+            border: 1px solid #ced4da;
+            border-radius: 0.375rem;
+            padding: 0.375rem 0.75rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-xxl bg-white p-0">
+        <!-- Spinner Start -->
+        <div id="spinner"
+            class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+        <!-- Navbar Start -->
+        <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+            <a href="index.html" class="navbar-brand d-flex align-items-center text-center py-0 px-4 px-lg-5">
+                <h1 class="m-0 text-primary">BrighterFuture</h1>
+            </a>
+            <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse"
+                data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto">
+                    <a href="homeemployer.php" class="nav-item nav-link">Home</a>
+                </div>
+            </div>
+        </nav>
+        <!-- Navbar End -->
+
+        <!-- Job Posting Form -->
+        <div class="container my-5">
+            <div class="job-posting-container">
+                <h2 class="form-header">Post a New Job</h2>
+                <p class="text-muted mb-4">Fill out all required fields to create your job posting.</p>
+
+                <form id="jobPostingForm" enctype="multipart/form-data">
+                    <!-- Basic Job Information -->
+                    <div class="mb-4">
+                        <h5 class="mb-3" style="color: #00B074;">Basic Information</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="jobTitle" class="form-label required-field">Job Title</label>
+                                <input type="text" class="form-control" id="jobTitle" name="jobTitle" required
+                                    placeholder="e.g., dj,chef">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="jobCategory" class="form-label required-field">Job Category</label>
+                                <select class="form-select" id="jobCategory" name="jobCategory" required>
+                                    <option value="" selected disabled>Select category</option>
+                                    <option value="Social Media Coordinator">Social Media Coordinator</option>
+                                    <option value="Fitness Trainer">Fitness Trainer</option>
+                                    <option value="Accountant">Accountant</option>
+                                    <option value="DJ">DJ</option>
+                                    <option value="MC">MC</option>
+                                    <option value="supervisor">supervisor</option>
+                                    <option value="IT support">IT support</option>
+                                    <option value="Chef">Chef</option>
+                                    <option value="Cook">Cook</option>
+                                    <option value="Waiter/Service">Waiter/Service </option>
+                                    <option value="House Keeper and laundry">House Keeper and laundry </option>
+                                    <option value="Car washer">Car washer </option>
+                                    <option value="Security">Security </option>
+                                    <option value="Counter man/lady">Counter man/lady</option>
+                                    <option value="Other">Other (Specify below)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="jobType" class="form-label required-field">Job Type</label>
+                                <select class="form-select" id="jobType" name="jobType" required>
+                                    <option value="" selected disabled>Select job type</option>
+                                    <option value="Full-time">Full-time</option>
+                                    <option value="Part-time">Part-time</option>
+                                    <option value="Contract">Contract</option>
+                                    <option value="Temporary">Temporary</option>
+                                    <option value="Internship">Internship</option>
+                                    <option value="Remote">Remote</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="vacancies" class="form-label required-field">Number of Vacancies</label>
+                                <input type="number" class="form-control" id="vacancies" name="vacancies" required
+                                    min="1" value="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Information -->
+                    <div class="mb-4">
+                        <h5 class="mb-3" style="color: #00B074;">Location</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="country" class="form-label required-field">Country</label>
+                                <select class="form-select" id="country" name="country" required>
+                                    <option value="Kenya" selected>Kenya</option>
+                                   
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="city" class="form-label required-field">City/Town</label>
+                                <input type="text" class="form-control" id="city" name="city" required
+                                    placeholder="e.g., Nairobi">
+                            </div>
+                            <div class="col-12">
+                                <label for="address" class="form-label">Full Address (Optional)</label>
+                                <input type="text" class="form-control" id="address" name="address"
+                                    placeholder="Building, street, etc.">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Salary Information -->
+                    <div class="mb-4">
+                        <h5 class="mb-3" style="color: #00B074;">Salary & Benefits</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="salaryType" class="form-label required-field">Salary Range</label>
+                                <select class="form-select" id="salaryType" name="salaryType" required>
+                                    <option value="" selected disabled>Select Range</option>
+                                    <option value="2,000-4,000">KSh 2,000 - 4,000</option>
+                                    <option value="4,001-6,000">KSh 4,001 - 6,000</option>
+                                    <option value="6,001-8,000">KSh 6,001 - 8,000</option>
+                                    <option value="8,001-10,000">KSh 8,001 - 10,000</option>
+                                    <option value="10,001-15,000">KSh 10,001 - 15,000</option>
+                                    <option value="15,001-20,000">KSh 15,001 - 20,000</option>
+                                    <option value="20,000+">KSh 20,000+</option>
+                                    <option value="Negotiable">Negotiable</option>
+                                </select>
+                            </div>
+                           
+                            
+                            <div class="col-12">
+                                <label for="benefits" class="form-label">Benefits (Optional)</label>
+                                <textarea class="form-control" id="benefits" rows="2" name="benefits"
+                                    placeholder="Health insurance, bonuses, etc."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Job Details -->
+                    <div class="mb-4">
+                        <h5 class="mb-3" style="color: #00B074;">Job Details</h5>
+
+                        <div class="mb-3">
+                            <label for="jobDescriptionEditor" class="form-label required-field">Job Description</label>
+                            <div class="rich-text-editor" id="jobDescriptionEditor" contenteditable="true"></div>
+                            <input type="hidden" name="jobDescription" id="jobDescription">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="responsibilitiesEditor"
+                                class="form-label required-field">Responsibilities</label>
+                            <div class="rich-text-editor" id="responsibilitiesEditor" contenteditable="true"></div>
+                            <input type="hidden" name="responsibilities" id="responsibilities">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="qualificationsEditor" class="form-label required-field">Qualifications &
+                                Skills</label>
+                            <div class="rich-text-editor" id="qualificationsEditor" contenteditable="true"></div>
+                            <input type="hidden" name="qualifications" id="qualifications">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="experience" class="form-label">Experience Requirements (Optional)</label>
+                            <textarea class="form-control" id="experience" name="experience" rows="2"
+                                placeholder="e.g., 3+ years in similar role"></textarea>
+                        </div>
+                    </div>
+
+
+                    <!-- Application Information -->
+                    <div class="mb-4">
+                        <h5 class="mb-3" style="color: #00B074;">Application Details</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="deadline" class="form-label required-field">Application Deadline</label>
+                                <input type="date" class="form-control" id="deadline" name="deadline" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="applicationInstructions" class="form-label">Application Instructions
+                                    (Optional)</label>
+                                <textarea class="form-control" id="Instructions" name="Instructions" rows="2"
+                                    placeholder="Any special instructions for applicants"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Submission -->
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="termsAgreement" name="termsAgreement"
+                                required>
+                            <label class="form-check-label" for="termsAgreement">
+                                I confirm that this job posting complies with all applicable laws and regulations
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <button type="reset" class="btn btn-outline-secondary me-md-2">Reset Form</button>
+                        <button id="submitBtn" type="submit" class="btn btn-primary">Post Job</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Start -->
+        <div class="container-fluid bg-dark text-white-50 footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Company</h5>
+                        <a class="btn btn-link text-white-50" href="">About Us</a>
+                        <a class="btn btn-link text-white-50" href="">Contact Us</a>
+                        <a class="btn btn-link text-white-50" href="">Our Services</a>
+                        <a class="btn btn-link text-white-50" href="">Privacy Policy</a>
+                        <a class="btn btn-link text-white-50" href="">Terms & Condition</a>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Quick Links</h5>
+                        <a class="btn btn-link text-white-50" href="">About Us</a>
+                        <a class="btn btn-link text-white-50" href="">Contact Us</a>
+                        <a class="btn btn-link text-white-50" href="">Our Services</a>
+                        <a class="btn btn-link text-white-50" href="">Privacy Policy</a>
+                        <a class="btn btn-link text-white-50" href="">Terms & Condition</a>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Contact</h5>
+                        <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>123 Street, Kasarani, Nairobi</p>
+                        <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+254 746 784288</p>
+                        <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@example.com</p>
+                        <div class="d-flex pt-2">
+                            <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
+                            <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Newsletter</h5>
+                        <p>Get best emplyoees and employers.</p>
+                        <div class="position-relative mx-auto" style="max-width: 400px;">
+                            <input class="form-control bg-transparent w-100 py-3 ps-4 pe-5" type="text"
+                                placeholder="Your email">
+                            <button type="button"
+                                class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="copyright">
+                    <div class="row">
+                        <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                            &copy; <a class="border-bottom" href="#">U4ME</a>, All Right Reserved.
+                            Designed By <a class="border-bottom" href="">Alex Mutoko</a>
+                        </div>
+                        <div class="col-md-6 text-center text-md-end">
+                            <div class="footer-menu">
+                                <a href="">Home</a>
+                                <a href="">Cookies</a>
+                                <a href="">Help</a>
+                                <a href="">FQAs</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="./jobaposting.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+    <script>
+        // Salary type toggle
+        document.getElementById('salaryType').addEventListener('change', function () {
+            const salaryType = this.value;
+            document.getElementById('salaryRangeField').classList.add('d-none');
+            document.getElementById('fixedSalaryField').classList.add('d-none');
+
+            if (salaryType === 'Range') {
+                document.getElementById('salaryRangeField').classList.remove('d-none');
+            } else if (salaryType === 'Fixed') {
+                document.getElementById('fixedSalaryField').classList.remove('d-none');
+            }
+        });
+
+        // Handle rich text editor content
+        document.getElementById('jobPostingForm').addEventListener('submit', function (e) {
+            // Get content from rich text editors
+            document.getElementById('jobDescriptionText').value =
+                document.getElementById('jobDescription').innerHTML;
+            document.getElementById('responsibilitiesText').value =
+                document.getElementById('responsibilities').innerHTML;
+            document.getElementById('qualificationsText').value =
+                document.getElementById('qualifications').innerHTML;
+
+            // You can add additional validation here
+            console.log('Form submitted!');
+            // e.preventDefault(); // Uncomment to prevent actual submission for demo
+        });
+
+        // Initialize any other scripts you need
+        $(document).ready(function () {
+            // You can initialize rich text editors here if you add them
+            // For example:
+            // $('#jobDescription').summernote();
+        });
+    </script>
+</body>
+
+</html>

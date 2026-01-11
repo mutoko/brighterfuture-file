@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" rel="stylesheet">
+<link rel="stylesheet" href="./index.css">
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+<body>
+    <main>
+        <div class="page-content">
+            <div class="analytics">
+                <!-- RECORDS -->
+                <div class="records table-responsive">
+                    <div class="record-header">
+                         <!-- Added Dropdown for CBT and GDT -->
+                         <div class="data-type-dropdown">
+                            <label for="dataType">SELECT CATEGORY:</label>
+                            <select id="dataType">
+                                   <option value="" selected disabled>Select category</option>
+                                    <option value="Social Media Coordinator">Social Media Coordinator</option>
+                                    <option value="Fitness Trainer">Fitness Trainer</option>
+                                    <option value="Accountant">Accountant</option>
+                                    <option value="DJ">DJ</option>
+                                    <option value="MC">MC</option>
+                                    <option value="supervisor">supervisor</option>
+                                    <option value="IT support">IT support</option>
+                                    <option value="Chef">Chef</option>
+                                    <option value="Cook">Cook</option>
+                                    <option value="Waiter/Service">Waiter/Service </option>
+                                    <option value="House Keeper and laundry">House Keeper and laundry </option>
+                                    <option value="Car washer">Car washer </option>
+                                    <option value="Security">Security </option>
+                                    <option value="Counter man/lady">Counter man/lady</option>
+                                    <option value="Other">Other (Specify below)</option>
+                            </select>
+                        </div>
+                        
+                       <div class="browse">
+                            <input type="search" placeholder="Search by Phone" class="record-search">
+                            <input type="text" id="jobTitleSearch" placeholder="Search by Job Title" class="job-title-search">
+                        </div>
+                    </div>
+                    <div>
+                        <table width="100%">
+                            <thead>
+                                <tr>
+                                    <th> ID:</th>
+                                    <th> CATEGORY:</th>
+                                    <th> JOBTYPE:</th>
+                                    <th> REG PHONE NUMBER:</th>
+                                    <th> JOB TITLE:</th>
+                                    <th> PHONE NO:</th>
+                                    <th> ACTIONS:</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <!-- ORGANIZATION CAPACITY DATA DISPLAY DYNAMICALLY -->
+                            </tbody>
+                        </table>
+                        <div id="noDataMessage" style="display: none; text-align: center; padding: 10px; color: red;">
+                            No data available for the selected Category.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- END OF MAIN -->
+    <script src="./adminjobapplied.js"></script>
+    <script src="./drag.js"></script>
+</body>
+</html>

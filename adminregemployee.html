@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>U4ME</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.png" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        /* Loading states */
+        .spinner-border {
+            vertical-align: middle;
+            margin-right: 0.5rem;
+        }
+
+        .btn-loading .spinner-border {
+            display: inline-block;
+        }
+
+        /* Alerts */
+        .alert {
+            margin-top: 1rem;
+            transition: opacity 0.5s ease;
+        }
+
+        .alert.fade-out {
+            opacity: 0;
+        }
+
+        /* Status text */
+        #loadStatus {
+            font-style: italic;
+        }
+
+        /* Form styling */
+        .form-control:disabled,
+        .form-select:disabled {
+            background-color: #f8f9fa;
+            opacity: 1;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="container-xxl bg-white p-0">
+        <!-- Spinner Start -->
+        <div id="spinner"
+            class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+
+        <h2 style="color: #00B074; padding-top: 1rem;">Employees Profile edit form</h2>
+        <!-- Add this at the top of your form -->
+        <div class="container mt-4">
+            <div id="alertContainer"></div>
+
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h3 class="mb-0">Employee Data Loader</h3>
+                        </div>
+
+
+
+
+                        <form id="employeeForm" method="post" enctype="multipart/form-data">
+                            <!-- Personal Details -->
+                            <h4 style="padding-top: 2rem;">Personal Details</h4>
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Full Name</label>
+                                    <input id="full_name" type="text" class="form-control" name="full_name">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">ID Number</label>
+                                    <input id="id_number" type="text" class="form-control" name="id_number">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Phone Number</label>
+                                    <input id="phone_numbers" type="text" class="form-control" name="phone_numbers"
+                                        placeholder="e.g. 0712345678" readonly>
+                                </div>
+                                 <!-- <div class="col-md-4">
+                                    <label class="form-label">Contact number</label>
+                                    <input id="contact_email" type="email" class="form-control" name="contact_email"
+                                                                        readonly>
+                                </div>  -->
+                                
+  <div class="col-md-4">
+                    <label for="second_phone_number" class="form-label">Second Phone Number (if any)</label>
+                    <input id="second_phone_number" type="text" class="form-control" name="second_phone_number" placeholder="e.g. 0712345678">
+                </div>
+                            
+
+                            
+                                <div class="col-md-4">
+                                    <label class="form-label">Date of Birth</label>
+                                    <input id="dob" type="date" class="form-control" name="dob">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Which number in the family</label>
+                                    <input id="family_number" type="number" class="form-control" name="family_number">
+                                </div>
+                                 <div class="col-md-4">
+                                    <label class="form-label">Contact number</label>
+                                    <input id="contact_email" type="email" class="form-control" name="contact_email"
+                                        readonly>
+                                </div> 
+                            
+                            
+                                <div class="col-md-4">
+                                    <label class="form-label">Gender</label>
+                                    <select id="gender" class="form-select" name="gender">
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+
+                            <!-- Birth Details -->
+                            <h4>Place of Birth Details</h4>
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Village</label>
+                                    <input id="birth_village" type="text" class="form-control" name="birth_village">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Sub-location</label>
+                                    <input id="birth_sublocation" type="text" class="form-control"
+                                        name="birth_sublocation">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Location</label>
+                                    <input id="birth_location" type="text" class="form-control" name="birth_location">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Division</label>
+                                    <input id="birth_division" type="text" class="form-control" name="birth_division">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">County</label>
+                                    <input id="birth_county" type="text" class="form-control" name="birth_county">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Town</label>
+                                    <input id="birth_town" type="text" class="form-control" name="birth_town">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Chief or Pastor Name and Phone Number</label>
+                                <input id="chief_contact" type="text" class="form-control" name="chief_contact"
+                                    placeholder="Name, Phone Number">
+                            </div>
+
+                            <!-- Place of Growing Up -->
+                            <h4>Place of Growing Up</h4>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <input id="place_of_growing_up" type="text" name="place_of_growing_up"
+                                        class="form-control">
+                                </div>
+                            </div>
+
+                            <!-- Education -->
+                            <h4>Primary School Details</h4>
+                            <div class="row mb-2">
+                                <div class="col-md-6">
+                                    <input id="primary_school_1" type="text" class="form-control"
+                                        name="primary_school_1" placeholder="Primary School 1">
+                                </div>
+                                <div class="col-md-6">
+                                    <input id="primary_school_2" type="text" class="form-control"
+                                        name="primary_school_2" placeholder="Primary School 2">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <select id="primary_completed" class="form-select" name="primary_completed">
+                                        <option value="">Completed?</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <h4>Secondary School Details</h4>
+                            <div class="row mb-2">
+                                <div class="col-md-6">
+
+                                    <input id="SecondarySchool1" name="SecondarySchool1" type="text"
+                                        class="form-control" placeholder="Secondary School 1">
+                                </div>
+                                <div class="col-md-6">
+                                    <input id="SecondarySchool2" name="SecondarySchool2" type="text"
+                                        class="form-control" placeholder="Secondary School 2">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <select id="SecondaryCompleted" name="SecondaryCompleted" class="form-select">
+                                        <option value="">Completed?</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                            </div>
+
+
+                            <h4 class="mt-4">College Education</h4>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">College Name</label>
+                                    <input id="college_name" type="text" class="form-control" name="college_name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Course Taken</label>
+                                    <input id="college_course" type="text" class="form-control" name="college_course">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" style="color:#00B074">Start Date</label>
+                                    <input id="college_start_date" type="date" class="form-control"
+                                        name="college_start_date">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" style="color:#00B074">End Date</label>
+                                    <input id="college_end_date" type="date" class="form-control"
+                                        name="college_end_date">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Grade</label>
+                                    <input id="college_grade" type="text" class="form-control" name="college_grade">
+                                </div>
+
+                            </div>
+
+                            <!-- Residence -->
+                            <h4 class="mt-4">Places Resided</h4>
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <label class="form-label">Residence History</label>
+                                    <textarea id="places_resided" class="form-control" name="places_resided" rows="4"
+                                        placeholder="List places from... to... up to current"></textarea>
+                                </div>
+                            </div>
+
+
+
+                            <!-- Family -->
+                            <!-- Family Details -->
+                            <h4 class="mt-4">Family Details</h4>
+
+                            <!-- Father Details -->
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label" style="color:#00B074">Father Present?</label>
+                                    <select id="father_present" class="form-select" name="father_present">
+                                        <option value="">Choose...</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Father's Name</label>
+                                    <input id="father_name" type="text" class="form-control" name="father_name">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Phone Number</label>
+                                    <input id="father_phone" type="text" class="form-control" name="father_phone"
+                                        placeholder="e.g. 0712345678">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">ID Number</label>
+                                    <input id="father_id" type="text" class="form-control" name="father_id">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Place of Residence</label>
+                                    <input id="father_residence" type="text" class="form-control"
+                                        name="father_residence">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Home Place</label>
+                                    <input id="father_home" type="text" class="form-control" name="father_home">
+                                </div>
+                            </div>
+
+                            <!-- Mother Details -->
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label" style="color:#00B074">Mother Present?</label>
+                                    <select id="mother_present" class="form-select" name="mother_present">
+                                        <option value="">Choose...</option>
+                                        <option value="Yes">Yes</option>
+                                        <option value="No">No</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Mother's Name</label>
+                                    <input id="mother_name" type="text" class="form-control" name="mother_name">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Phone Number</label>
+                                    <input id="mother_phone" type="text" class="form-control" name="mother_phone"
+                                        placeholder="e.g. 0712345678">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">ID Number</label>
+                                    <input id="mother_id" type="text" class="form-control" name="mother_id">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Place of Residence</label>
+                                    <input id="mother_residence" type="text" class="form-control"
+                                        name="mother_residence">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Home Place</label>
+                                    <input id="mother_home" type="text" class="form-control" name="mother_home">
+                                </div>
+                            </div>
+
+                            <!-- Siblings -->
+                            <h4 class="mt-4">Siblings (18+ only)</h4>
+                            <div class="row mb-3">
+                                <!-- Repeat this block for each sibling -->
+                                <div class="col-md-12 mb-2">
+                                    <label class="form-label">Sibling No 1:</label>
+                                    <div class="row g-2">
+                                        <div class="col-md-3">
+                                            <label class="form-label">Name</label>
+                                            <input id="sibling_name" type="text" class="form-control"
+                                                name="sibling_name">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label">Age</label>
+                                            <input id="sibling_age" type="number" class="form-control"
+                                                name="sibling_age">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label">ID Number</label>
+                                            <input id="sibling_id" type="text" class="form-control" name="sibling_id">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Phone number</label>
+                                            <input id="sibling_phone" type="text" class="form-control"
+                                                name="sibling_phone">
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-12 mb-2">
+                                    <label class="form-label"><b>Sibling No 2:</b></label>
+                                    <div class="row g-2">
+                                        <div class="col-md-3">
+                                            <label class="form-label">Name</label>
+                                            <input id="sibling_name2" type="text" class="form-control"
+                                                name="sibling_name2">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label">Age</label>
+                                            <input id="sibling_age2" type="number" class="form-control"
+                                                name="sibling_age2">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label">ID Number</label>
+                                            <input id="sibling_id2" type="text" class="form-control" name="sibling_id2">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Phone number</label>
+                                            <input id="sibling_phone2" type="text" class="form-control"
+                                                name="sibling_phone2">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 mb-2">
+                                    <label class="form-label"><b>Sibling No 3:</b> </label>
+                                    <div class="row g-2">
+                                        <div class="col-md-3">
+                                            <label class="form-label">Name</label>
+                                            <input id="sibling_name3" type="text" class="form-control"
+                                                name="sibling_name3">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label class="form-label">Age</label>
+                                            <input id="sibling_age3" type="number" class="form-control"
+                                                name="sibling_age3">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label">ID Number</label>
+                                            <input id="sibling_id3" type="text" class="form-control" name="sibling_id3">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Phone number</label>
+                                            <input id="sibling_phone3" type="text" class="form-control"
+                                                name="sibling_phone3">
+                                        </div>
+                                       
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+
+                            <!-- Employment -->
+                            <h4>Employment Details</h4>
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">From</label>
+                                    <input id="employment_from" type="date" class="form-control" name="employment_from">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">To</label>
+                                    <input id="employment_to" type="date" class="form-control" name="employment_to">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Designation</label>
+                                    <input id="employment_designation" type="text" class="form-control"
+                                        name="employment_designation">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Supervisor Name</label>
+                                    <input id="supervisor_name" type="text" class="form-control" name="supervisor_name">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Supervisor Telephone</label>
+                                    <input id="supervisor_tel" type="text" class="form-control" name="supervisor_tel">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Company Name</label>
+                                    <input id="company_name" type="text" class="form-control" name="company_name">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Company Telephone</label>
+                                    <input id="company_tel" type="text" class="form-control" name="company_tel">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Company Location</label>
+                                    <input id="company_location" type="text" class="form-control"
+                                        name="company_location">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Referee Name</label>
+                                    <input id="referee_name" type="text" class="form-control" name="referee_name">
+                                </div>
+                            </div>
+
+                            <div class="container">
+                                <div class="row mb-3">
+                                    <!-- Referee Telephone -->
+                                    <div class="col-md-4">
+                                        <label class="form-label">Referee Telephone</label>
+                                        <input id="referee_tel" type="text" class="form-control" name="referee_tel">
+                                    </div>
+
+                                    <!-- Reason for Leaving -->
+                                    <div class="col-md-4">
+                                        <label class="form-label">Reason for Leaving</label>
+                                        <textarea id="reason_leaving" class="form-control" name="reason_leaving"
+                                            rows="4"></textarea>
+                                    </div>
+                                    <!-- Comment/Review Section -->
+                                    <div class="col-md-4">
+                                        <label class="form-label">Review/Comment</label>
+                                        <textarea id="review_comment" class="form-control" name="review_comment" rows="4" placeholder="Write your review or comment about this person..."></textarea>
+                                    </div>
+
+                                    <!-- Rating Dropdown -->
+                                    <div class="col-md-4">
+                                        <label class="form-label">Rating (1 to 5)</label>
+                                        <select id="rating" class="form-control" name="rating">
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="form-label">Upload ID/Certificate(s)</label>
+                                <input id="college_certificates" type="file" class="form-control"
+                                    name="college_certificates[]" multiple>
+                            </div>
+
+                            <!-- Submit -->
+                            <div class="row mb-3">
+                                <div class="row mb-3">
+                                    <div class="col-auto">
+                                        <label for="verificationStatus" class="form-label">Verification Status</label>
+                                        <select id="status" name="status" class="form-select bg-success text-white"
+                                            style="width: 150px; font-size: 0.875rem; padding: 0.25rem 0.5rem;">
+                                            <option value="Pending Verification">Pending Verification</option>
+                                            <option value="Unverified">Unverified</option>
+                                            <option value="Verified">Verified</option>
+                                            <option value="Interviewed">Interviewed</option>
+                                            <option value="Disqualified">Disqualified</option>
+                                            <option value="Waiting Interview">Waiting Interview</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="row">
+                                    <div class="col text-end" style="padding-bottom: 2rem;">
+                                        <button id="submitBtn" type="submit" class="btn btn-primary"
+                                            onclick="submitFormAndRedirect()">Update</button>
+                                    </div>
+
+                                </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registartion details Ends -->
+
+
+
+
+
+            <!-- Back to Top -->
+            <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+        </div>
+
+        <!-- JavaScript Libraries -->
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/wow/wow.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/waypoints/waypoints.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+        <!-- Javascript -->
+        <script src="js/main.js"></script>
+        <script src="adminregemployee.js"></script>
+        <script src="adminregemployeefetch.js"></script>
+</body>
+
+</html>

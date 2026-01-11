@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>U4ME Job Details</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="img/favicon.png" rel="icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="container-xxl bg-white p-0">
+
+        <!-- Job Detail Section -->
+        <section class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="container">
+                <div class="row gy-5 gx-4">
+                    <div class="col-lg-8">
+
+                        <!-- Job Header -->
+                        <div class="d-flex align-items-center mb-4">
+                            <img src="img/com-logo-2.jpg" alt="Logo" class="img-fluid border rounded"
+                                style="width: 80px; height: 80px;" />
+                            <div class="ps-4">
+                                <h3 class="mb-2" id="jobTitle"></h3>
+                                <div class="d-flex flex-wrap gap-3 text-muted small">
+                                    <span><i class="fa fa-map-marker-alt text-primary me-2"></i><span
+                                            id="address"></span></span>
+                                    <span><i class="far fa-clock text-primary me-2"></i><span
+                                            id="jobType"></span></span>
+                                    <span><i class="far fa-money-bill-alt text-primary me-2"></i><span
+                                            id="salaryType"></span></span>
+                                    <span><i class="fa fa-globe text-primary me-2"></i><span id="country"></span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Job Details -->
+                        <div class="mb-5">
+                            <h4 class="mb-4 fw-bold fs-4">Job Details</h4>
+                            <div class="row g-4">
+
+                                <div class="col-md-4">
+                                    <h6 class="text-primary fw-semibold fs-6">Job Description</h6>
+                                    <p id="jobDescription" class="text-muted fs-6"></p>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <h6 class="text-primary fw-semibold fs-6">Responsibilities</h6>
+                                    <p id="responsibilities" class="text-muted fs-6"></p>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <h6 class="text-primary fw-semibold fs-6">Qualifications</h6>
+                                    <p id="qualifications" class="text-muted fs-6"></p>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <h6 class="text-primary fw-semibold fs-6">Experience</h6>
+                                    <p id="experience" class="text-muted fs-6"></p>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <h6 class="text-primary fw-semibold fs-6">Benefits</h6>
+                                    <p id="benefits" class="text-muted fs-6"></p>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <h6 class="text-primary fw-semibold fs-6">Instructions</h6>
+                                    <p id="Instructions" class="text-muted fs-6"></p>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <h6 class="text-primary fw-semibold fs-6">Deadline of Application</h6>
+                                    <p id="deadline" class="text-muted fs-6"></p>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <h6 class="text-primary fw-semibold fs-6">Status</h6>
+                                    <p id="status" class="text-muted fs-6"></p>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Applicant Info -->
+                        <div class="mb-5 applicant-green">
+                            <h4 class="mb-3">Applicant Details</h4>
+                            <p><strong>Phone Number:</strong> <span id="applicantPhone"></span></p>
+                            <p><strong>Message:</strong> <span id="applicantMessage"></span></p>
+                        </div>
+
+                        <!-- Apply Button -->
+                        <div class="mb-5">
+                            <button class="btn btn-primary w-100" type="button" data-bs-toggle="modal"
+                                data-bs-target="#applyModal"> Link Applicant</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apply Modal -->
+        <div class="modal fade" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content p-4">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="applyModalLabel">Apply for this Job</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="jobApplicationForm">
+                            <div class="mb-3">
+                                <label for="applicantPhone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="applicant_Phone" name="applicant_Phone"
+                                    required pattern="[0-9+\-\s()]{7,}" />
+                            </div>
+                            <div class="mb-3">
+                                <label for="applicantMessage" class="form-label">Message</label>
+                                <textarea class="form-control" id="applicant_Message" name="applicant_Message"
+                                    rows="3"></textarea>
+                            </div>
+                            <!-- Status Dropdown -->
+                            <div class="mb-3">
+                                <label for="status" class="form-label">Status</label>
+                                <select class="form-select" id="status_display" name="status_display" required>
+                                    <option value="open" selected>Open</option>
+                                    <option value="closed">Closed</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Application</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top">
+            <i class="bi bi-arrow-up"></i>
+        </a>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="adminjobpostedprofile.js"></script>
+
+</body>
+
+</html>
